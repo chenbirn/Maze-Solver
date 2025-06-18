@@ -2,14 +2,22 @@ package View;
 
 import algorithms.mazeGenerators.*;
 import algorithms.search.*;
+import javafx.event.ActionEvent;
 
 public interface IView {
-    void displayMaze(Maze maze);
 
-    void displaySolution(Solution solution);
+    void generateMaze();
+    void solveMaze();
 
-    void updateCharacterPosition(Position position);
+    void onGenerateMazeClicked();
 
-    void displayMessage(String message);
+    void onSolveMazeClicked();
+
+    String getUpdatePlayerRow();
+
+    String getUpdatePlayerCol();
+
+    void setUpdatePlayerRow(int updatePlayerRow);
+
+    void setUpdatePlayerCol(int updatePlayerCol);
 }
-

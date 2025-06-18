@@ -3,43 +3,136 @@ package View;
 import algorithms.mazeGenerators.Maze;
 import algorithms.mazeGenerators.Position;
 import algorithms.search.Solution;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import ViewModel.MyViewModel;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 
-public class MyViewController implements IView {
+import java.net.URL;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.ResourceBundle;
+
+public class MyViewController implements IView, Initializable, Observer {
     private MyViewModel viewModel;
 
     @FXML
     private Label statusLabel;
+    public TextField textField_mazeRows;
+    public TextField textField_mazeColumns;
+    public MazeDisplayer mazeDisplayer;
+    public Label playerRow;
+    public Label playerCol;
+
+    StringProperty updatePlayerRow = new SimpleStringProperty();
+    StringProperty updatePlayerCol = new SimpleStringProperty();
 
     public void setViewModel(MyViewModel viewModel) {
         this.viewModel = viewModel;
+        this.viewModel.addObserver(this);
     }
 
-    @FXML
-    private void onGenerateMazeClicked() {
-        viewModel.generateMaze(10, 10);
+    public String getUpdatePlayerRow() {
+        return updatePlayerRow.get();
+    }
+
+    public void setUpdatePlayerRow(int updatePlayerRow) {
+        this.updatePlayerRow.set(updatePlayerRow + "");
+    }
+
+    public String getUpdatePlayerCol() {
+        return updatePlayerCol.get();
+    }
+
+    public void setUpdatePlayerCol(int updatePlayerCol) {
+        this.updatePlayerCol.set(updatePlayerCol + "");
+    }
+
+    public void onGenerateMazeClicked() {
+        // receive inputs and parse to ints
+        int rows = Integer.parseInt(textField_mazeRows.getText());
+        int cols = Integer.parseInt(textField_mazeColumns.getText());
+
+        //pass generate to view model
+        viewModel.generateMaze(rows, cols);
+
+        //show status to user
         statusLabel.setText("Maze generated");
     }
 
-    @Override
-    public void displayMaze(Maze maze) {
+    public void onSolveMazeClicked() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Solving maze...");
+        alert.show();
+        viewModel.solveMaze();
+    }
 
+    public void keyPressed(KeyEvent keyEvent) {
+        viewModel.movePlayer(keyEvent);
+        keyEvent.consume();
+    }
+
+    public void mouseClicked(MouseEvent mouseEvent) {
+        mazeDisplayer.requestFocus();
+    }
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        playerRow.textProperty().bind(updatePlayerRow);
+        playerCol.textProperty().bind(updatePlayerCol);
+    }
+
+    public void generateMaze() {
+        int rows = Integer.parseInt(textField_mazeRows.getText());
+        int cols = Integer.parseInt(textField_mazeColumns.getText());
+
+        viewModel.generateMaze(rows, cols);
+    }
+
+    public void solveMaze() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Solving maze...");
+        alert.show();
+        viewModel.solveMaze();
+    }
+
+    public void setPlayerPosition(int row, int col) {
+        mazeDisplayer.setPlayerPosition(row, col);
+        setUpdatePlayerRow(row);
+        setUpdatePlayerCol(col);
     }
 
     @Override
-    public void displaySolution(Solution solution) {
-
+    public void update(Observable o, Object arg) {
+        String change = (String) arg;
+        switch (change) {
+            case "maze generated" -> mazeGenerated();
+            case "player moved" -> playerMoved();
+            case "maze solved" -> mazeSolved();
+            default -> System.out.println("Not implemented change: " + change);
+        }
     }
 
-    @Override
-    public void updateCharacterPosition(Position position) {
-
+    private void mazeGenerated() {
+        mazeDisplayer.drawMaze(viewModel.getMaze().getGrid());
     }
 
-    @Override
-    public void displayMessage(String message) {
-        statusLabel.setText(message);
+    private void mazeSolved() {
+        mazeDisplayer.setSolution(viewModel.getSolution());
+    }
+
+    private void playerMoved() {
+        setPlayerPosition(viewModel.getPlayerPosition().getRowIndex(), viewModel.getPlayerPosition().getColumnIndex());
+    }
+
+    public void openFile(ActionEvent actionEvent) {
     }
 }

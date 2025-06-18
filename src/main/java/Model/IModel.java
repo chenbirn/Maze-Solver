@@ -3,6 +3,8 @@ package Model;
 import algorithms.mazeGenerators.*;
 import algorithms.search.*;
 
+import java.util.Observer;
+
 public interface IModel {
     void generateMaze(int rows, int cols);
 
@@ -12,11 +14,16 @@ public interface IModel {
 
     Solution getSolution();
 
-    void setPlayerPosition(int row, int col);
+    void updatePlayerLocation(MovementDirection direction);
 
-    Position getCharacterPosition();
+    Position getPlayerPosition();
+
+    void assignObserver(Observer o);
+
 
     void saveMaze(String path);
 
     void loadMaze(String path);
+
+    void setPlayerPosition(Position position);
 }
