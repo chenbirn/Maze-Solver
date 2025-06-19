@@ -20,13 +20,38 @@ public class MazeDisplayer extends Canvas {
     // player position:
     private int playerRow = 0;
     private int playerCol = 0;
-    // wall and player images:
+    // maze images:
     StringProperty imageFileNameWall = new SimpleStringProperty();
     StringProperty imageFileNamePlayer = new SimpleStringProperty();
-
+    StringProperty imageFileNameBackground = new SimpleStringProperty();
+    StringProperty imageFileNameGoal = new SimpleStringProperty();
 
     public int getPlayerRow() {
         return playerRow;
+    }
+
+    public String getImageFileNameBackground() {
+        return imageFileNameBackground.get();
+    }
+
+    public StringProperty imageFileNameBackgroundProperty() {
+        return imageFileNameBackground;
+    }
+
+    public void setImageFileNameBackground(String imageFileNameBackground) {
+        this.imageFileNameBackground.set(imageFileNameBackground);
+    }
+
+    public String getImageFileNameGoal() {
+        return imageFileNameGoal.get();
+    }
+
+    public StringProperty imageFileNameGoalProperty() {
+        return imageFileNameGoal;
+    }
+
+    public void setImageFileNameGoal(String imageFileNameGoal) {
+        this.imageFileNameGoal.set(imageFileNameGoal);
     }
 
     public int getPlayerCol() {

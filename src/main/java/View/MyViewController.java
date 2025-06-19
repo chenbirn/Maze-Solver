@@ -11,6 +11,9 @@ import ViewModel.MyViewModel;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.Observable;
@@ -27,6 +30,13 @@ public class MyViewController implements IView, Initializable, Observer {
     public MazeDisplayer mazeDisplayer;
     public Label playerRow;
     public Label playerCol;
+    @FXML
+    private VBox sizeSelectionPane;
+    @FXML
+    private StackPane displayerPane;
+    @FXML
+    private Rectangle blackOverlay;
+
 
     StringProperty updatePlayerRow = new SimpleStringProperty();
     StringProperty updatePlayerCol = new SimpleStringProperty();
@@ -51,6 +61,46 @@ public class MyViewController implements IView, Initializable, Observer {
     public void setUpdatePlayerCol(int updatePlayerCol) {
         this.updatePlayerCol.set(updatePlayerCol + "");
     }
+
+    @Override
+    public void newButton(javafx.event.ActionEvent actionEvent) {
+        sizeSelectionPane.setVisible(true);
+        sizeSelectionPane.setManaged(true);
+    }
+
+    @Override
+    public void generateButton(javafx.event.ActionEvent actionEvent) {
+        onGenerateMazeClicked();
+    }
+
+    @Override
+    public void saveButton(javafx.event.ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void loadButton(javafx.event.ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void propertiesButton(javafx.event.ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void helpButton(javafx.event.ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void aboutButton(javafx.event.ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void solveButton(javafx.event.ActionEvent actionEvent) {
+    }
+
+    @Override
+    public void exitButton(javafx.event.ActionEvent actionEvent) {
+    }
+
 
     public void onGenerateMazeClicked() {
         // receive inputs and parse to ints
@@ -83,8 +133,8 @@ public class MyViewController implements IView, Initializable, Observer {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        playerRow.textProperty().bind(updatePlayerRow);
-        playerCol.textProperty().bind(updatePlayerCol);
+//        playerRow.textProperty().bind(updatePlayerRow);
+//        playerCol.textProperty().bind(updatePlayerCol);
     }
 
     public void generateMaze() {
@@ -132,4 +182,13 @@ public class MyViewController implements IView, Initializable, Observer {
 
     public void openFile(ActionEvent actionEvent) {
     }
+
+    @FXML
+    public void handleKeyPressed(KeyEvent event) {
+        switch (event.getCode()) {
+            case NUMPAD8, NUMPAD2, NUMPAD4, NUMPAD6, NUMPAD7, NUMPAD9, NUMPAD1, NUMPAD3 -> viewModel.movePlayer(event);
+        }
+    }
+
+
 }

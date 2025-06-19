@@ -31,7 +31,8 @@ public class MyModel extends Observable implements IModel {
                         ObjectOutputStream toServer = new ObjectOutputStream(outToServer);
                         ObjectInputStream fromServer = new ObjectInputStream(inFromServer);
                         toServer.flush();
-                        int[] mazeDimensions = new int[]{rows, cols}; toServer.writeObject(mazeDimensions); //send maze dimensions to server
+                        int[] mazeDimensions = new int[]{rows, cols};
+                        toServer.writeObject(mazeDimensions); //send maze dimensions to server
                         toServer.flush();
                         byte[] compressedMaze = (byte[]) fromServer.readObject(); //read generated maze (compressed with MyCompressor) from server
                         InputStream is = new MyDecompressorInputStream(new ByteArrayInputStream(compressedMaze));
@@ -39,12 +40,14 @@ public class MyModel extends Observable implements IModel {
                         is.read(decompressedMaze); //Fill decompressedMaze with bytes
                         maze = new Maze(decompressedMaze);
                         playerPosition = new Position(maze.getStartPosition().getRowIndex(), maze.getStartPosition().getColumnIndex());
-                    } catch (Exception e) { e.printStackTrace();
+                    } catch (Exception e) {
+                        e.printStackTrace();
                     }
                 }
             });
             client.communicateWithServer();
-        } catch (UnknownHostException e) { e.printStackTrace();
+        } catch (UnknownHostException e) {
+            e.printStackTrace();
         }
         //we will call the server to generate the maze. we're using a client which asks to generate a maze
         setChanged();
@@ -93,7 +96,7 @@ public class MyModel extends Observable implements IModel {
         switch (direction) {
             case UP -> {
                 if (playerRow > 0)
-                    movePlayer(playerCol - 1, playerCol);
+                    movePlayer(playerRow - 1, playerCol);
             }
             case DOWN -> {
                 if (playerRow < maze.getGrid().length - 1)
@@ -106,6 +109,22 @@ public class MyModel extends Observable implements IModel {
             case RIGHT -> {
                 if (playerCol < maze.getGrid()[0].length - 1)
                     movePlayer(playerRow, playerCol + 1);
+            }
+            case UP_LEFT -> {
+                if (playerRow > 0 && playerCol > 0)
+                    movePlayer(playerRow - 1, playerCol - 1);
+            }
+            case UP_RIGHT -> {
+                if (playerRow > 0 && playerCol < maze.getGrid()[0].length - 1)
+                    movePlayer(playerRow - 1, playerCol + 1);
+            }
+            case DOWN_LEFT -> {
+                if (playerRow < maze.getGrid().length - 1 && playerCol > 0)
+                    movePlayer(playerRow + 1, playerCol - 1);
+            }
+            case DOWN_RIGHT -> {
+                if (playerRow < maze.getGrid().length - 1 && playerCol < maze.getGrid()[0].length - 1)
+                    movePlayer(playerRow + 1, playerCol + 1);
             }
         }
     }
@@ -148,10 +167,10 @@ public class MyModel extends Observable implements IModel {
 
     @Override
     public void setPlayerPosition(Position position) {
-            this.playerPosition = position;
+        this.playerPosition = position;
     }
 
-    private void movePlayer(int row, int col){
+    private void movePlayer(int row, int col) {
         this.playerPosition = new Position(row, col);
         setChanged();
         notifyObservers("player moved");
