@@ -6,12 +6,10 @@ import javafx.event.ActionEvent;
 
 public interface IView {
 
-    void generateMaze();
+    void generateMaze(int rows, int cols);
     void solveMaze();
 
     void newButton(ActionEvent actionEvent);
-
-    void generateButton(ActionEvent actionEvent);
 
     void saveButton(ActionEvent actionEvent);
 
@@ -27,7 +25,7 @@ public interface IView {
 
     void exitButton(ActionEvent actionEvent);
 
-    void onGenerateMazeClicked();
+    void onGenerateMazeClicked(int rows, int cols);
 
     void onSolveMazeClicked();
 

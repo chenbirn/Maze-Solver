@@ -20,6 +20,9 @@ public class MazeDisplayer extends Canvas {
     // player position:
     private int playerRow = 0;
     private int playerCol = 0;
+    //goal position:
+    private int goalRow = 0;
+    private int goalCol = 0;
     // maze images:
     StringProperty imageFileNameWall = new SimpleStringProperty();
     StringProperty imageFileNamePlayer = new SimpleStringProperty();
@@ -64,6 +67,12 @@ public class MazeDisplayer extends Canvas {
         draw();
     }
 
+    public void setGoalPosition(int row, int col) {
+        this.goalRow = row;
+        this.goalCol = col;
+        draw();
+    }
+
     public void setSolution(Solution solution) {
         this.solution = solution;
         draw();
@@ -93,13 +102,21 @@ public class MazeDisplayer extends Canvas {
         this.imageFileNamePlayer.set(imageFileNamePlayer);
     }
 
+    public int getGoalCol() {
+        return goalCol;
+    }
+
+    public int getGoalRow() {
+        return goalRow;
+    }
+
     public void drawMaze(int[][] maze) {
         this.maze = maze;
         draw();
     }
 
     private void draw() {
-        if(maze != null){
+        if (maze != null) {
             double canvasHeight = getHeight();
             double canvasWidth = getWidth();
             int rows = maze.length;
@@ -108,21 +125,30 @@ public class MazeDisplayer extends Canvas {
             double cellHeight = canvasHeight / rows;
             double cellWidth = canvasWidth / cols;
 
+            Image floorImage = null;
+            try {
+                floorImage = new Image(new FileInputStream(getImageFileNameBackground()));
+            } catch (FileNotFoundException e) {
+                System.out.println("There is no floor image file");
+            }
             GraphicsContext graphicsContext = getGraphicsContext2D();
-            //clear the canvas:
-            graphicsContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            graphicsContext.drawImage(floorImage, 0, 0, canvasWidth, canvasHeight);
 
             drawMazeWalls(graphicsContext, cellHeight, cellWidth, rows, cols);
-            if(solution != null)
+            if (solution != null)
                 drawSolution(graphicsContext, cellHeight, cellWidth);
+
             drawPlayer(graphicsContext, cellHeight, cellWidth);
+
+            drawGoal(graphicsContext, cellHeight, cellWidth);
         }
     }
 
     private void drawSolution(GraphicsContext graphicsContext, double cellHeight, double cellWidth) {
         if (solution == null || solution.getSolutionPath().isEmpty()) return;
 
-        graphicsContext.setFill(Color.YELLOW); // Or choose a different color for path
+        graphicsContext.setFill(Color.YELLOW);
 
         for (AState state : solution.getSolutionPath()) {
             if (state instanceof MazeState) {
@@ -144,7 +170,7 @@ public class MazeDisplayer extends Canvas {
         graphicsContext.setFill(Color.RED);
 
         Image wallImage = null;
-        try{
+        try {
             wallImage = new Image(new FileInputStream(getImageFileNameWall()));
         } catch (FileNotFoundException e) {
             System.out.println("There is no wall image file");
@@ -152,11 +178,11 @@ public class MazeDisplayer extends Canvas {
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                if(maze[i][j] == 1){
+                if (maze[i][j] == 1) {
                     //if it is a wall:
                     double x = j * cellWidth;
                     double y = i * cellHeight;
-                    if(wallImage == null)
+                    if (wallImage == null)
                         graphicsContext.fillRect(x, y, cellWidth, cellHeight);
                     else
                         graphicsContext.drawImage(wallImage, x, y, cellWidth, cellHeight);
@@ -176,9 +202,26 @@ public class MazeDisplayer extends Canvas {
         } catch (FileNotFoundException e) {
             System.out.println("There is no player image file");
         }
-        if(playerImage == null)
+        if (playerImage == null)
             graphicsContext.fillRect(x, y, cellWidth, cellHeight);
         else
             graphicsContext.drawImage(playerImage, x, y, cellWidth, cellHeight);
+    }
+
+    private void drawGoal(GraphicsContext graphicsContext, double cellHeight, double cellWidth) {
+        double x = getGoalCol() * cellWidth;
+        double y = getGoalRow() * cellHeight;
+        graphicsContext.setFill(Color.GREEN);
+
+        Image goalImage = null;
+        try {
+            goalImage = new Image(new FileInputStream(getImageFileNameGoal()));
+        } catch (FileNotFoundException e) {
+            System.out.println("There is no player image file");
+        }
+        if (goalImage == null)
+            graphicsContext.fillRect(x, y, cellWidth, cellHeight);
+        else
+            graphicsContext.drawImage(goalImage, x, y, cellWidth, cellHeight);
     }
 }

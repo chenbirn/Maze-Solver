@@ -34,15 +34,23 @@ public class MyViewModel extends Observable implements Observer {
         model.generateMaze(rows, cols);
     }
 
-    public Position getPlayerPosition() { return model.getPlayerPosition(); }
+    public Position getPlayerPosition() {
+        return model.getPlayerPosition();
+    }
 
-    public void setPlayerPosition(Position position) { model.setPlayerPosition(position); }
+    public Position getGoalPosition() {
+        return model.getGoalPosition();
+    }
 
-    public Solution getSolution(){
+    public void setPlayerPosition(Position position) {
+        model.setPlayerPosition(position);
+    }
+
+    public Solution getSolution() {
         return model.getSolution();
     }
 
-    public Maze getMaze(){
+    public Maze getMaze() {
         return model.getMaze();
     }
 
@@ -64,15 +72,15 @@ public class MyViewModel extends Observable implements Observer {
         model.updatePlayerLocation(direction);
     }
 
-    public void solveMaze(){
+    public void solveMaze() {
         model.solveMaze();
     }
 
-    public void loadMaze(String mazeName){
+    public void loadMaze(String mazeName) {
         model.loadMaze(mazeName);
     }
 
-    public void saveMaze(String name){
+    public void saveMaze(String name) {
         model.saveMaze(name);
     }
 }

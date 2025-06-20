@@ -4,7 +4,10 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import ViewModel.MyViewModel;
@@ -14,6 +17,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.Observable;
@@ -64,13 +69,21 @@ public class MyViewController implements IView, Initializable, Observer {
 
     @Override
     public void newButton(javafx.event.ActionEvent actionEvent) {
-        sizeSelectionPane.setVisible(true);
-        sizeSelectionPane.setManaged(true);
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("MazeSize.fxml"));
+            Parent root = loader.load();
 
-    @Override
-    public void generateButton(javafx.event.ActionEvent actionEvent) {
-        onGenerateMazeClicked();
+            MazeSizeController dialogController = loader.getController();
+            dialogController.setMainController(this);
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("New Maze");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -101,12 +114,7 @@ public class MyViewController implements IView, Initializable, Observer {
     public void exitButton(javafx.event.ActionEvent actionEvent) {
     }
 
-
-    public void onGenerateMazeClicked() {
-        // receive inputs and parse to ints
-        int rows = Integer.parseInt(textField_mazeRows.getText());
-        int cols = Integer.parseInt(textField_mazeColumns.getText());
-
+    public void onGenerateMazeClicked(int rows, int cols) {
         //pass generate to view model
         viewModel.generateMaze(rows, cols);
 
@@ -137,10 +145,7 @@ public class MyViewController implements IView, Initializable, Observer {
 //        playerCol.textProperty().bind(updatePlayerCol);
     }
 
-    public void generateMaze() {
-        int rows = Integer.parseInt(textField_mazeRows.getText());
-        int cols = Integer.parseInt(textField_mazeColumns.getText());
-
+    public void generateMaze(int rows, int cols) {
         viewModel.generateMaze(rows, cols);
     }
 
@@ -155,6 +160,10 @@ public class MyViewController implements IView, Initializable, Observer {
         mazeDisplayer.setPlayerPosition(row, col);
         setUpdatePlayerRow(row);
         setUpdatePlayerCol(col);
+    }
+
+    public void setGoalPosition(int row, int col) {
+        mazeDisplayer.setGoalPosition(row, col);
     }
 
     @Override

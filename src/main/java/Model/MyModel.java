@@ -19,6 +19,7 @@ public class MyModel extends Observable implements IModel {
     private Maze maze;
     private Solution solution;
     private Position playerPosition;
+    private Position goalPosition;
 
     private final String serverIP = "localhost";
 
@@ -40,6 +41,7 @@ public class MyModel extends Observable implements IModel {
                         is.read(decompressedMaze); //Fill decompressedMaze with bytes
                         maze = new Maze(decompressedMaze);
                         playerPosition = new Position(maze.getStartPosition().getRowIndex(), maze.getStartPosition().getColumnIndex());
+                        goalPosition = new Position(maze.getGoalPosition().getRowIndex(), maze.getGoalPosition().getColumnIndex());
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -53,6 +55,7 @@ public class MyModel extends Observable implements IModel {
         setChanged();
         notifyObservers("maze generated");
         movePlayer(playerPosition.getRowIndex(), playerPosition.getColumnIndex());
+        setGoal(goalPosition.getRowIndex(), goalPosition.getColumnIndex());
     }
 
 
@@ -135,6 +138,11 @@ public class MyModel extends Observable implements IModel {
     }
 
     @Override
+    public Position getGoalPosition() {
+        return goalPosition;
+    }
+
+    @Override
     public void saveMaze(String path) {
         if (maze == null) return;
 
@@ -174,5 +182,11 @@ public class MyModel extends Observable implements IModel {
         this.playerPosition = new Position(row, col);
         setChanged();
         notifyObservers("player moved");
+    }
+
+    private void setGoal(int row, int col) {
+        this.goalPosition = new Position(row, col);
+        setChanged();
+        notifyObservers("goal position");
     }
 }

@@ -21,6 +21,8 @@ public interface IModel {
     void assignObserver(Observer o);
 
 
+    Position getGoalPosition();
+
     void saveMaze(String path);
 
     void loadMaze(String path);
