@@ -6,6 +6,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import Server.*;
+import Model.*;
+import ViewModel.*;
+import View.Controllers.*;
 
 public class Main extends Application {
 

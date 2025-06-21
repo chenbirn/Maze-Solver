@@ -95,10 +95,13 @@ public class MyModel extends Observable implements IModel {
     public void updatePlayerLocation(MovementDirection direction) {
         int playerRow = playerPosition.getRowIndex();
         int playerCol = playerPosition.getColumnIndex();
+        System.out.println("updatePlayerLocation called with direction: " + direction);
         switch (direction) {
             case UP -> {
-                if (playerRow > 0)
+                if (playerRow > 0) {
+                    System.out.println("Trying to move: " + direction + " -> new position: " + (playerRow - 1) + "," + playerCol);
                     movePlayer(playerRow - 1, playerCol);
+                }
             }
             case DOWN -> {
                 if (playerRow < maze.getGrid().length - 1)
@@ -178,8 +181,11 @@ public class MyModel extends Observable implements IModel {
     }
 
     private void movePlayer(int row, int col) {
-        this.playerPosition = new Position(row, col);
-        setChanged();
-        notifyObservers("player moved");
+        if (maze.getGrid()[row][col] == 0) {
+            this.playerPosition = new Position(row, col);
+            setChanged();
+            notifyObservers("player moved");
+            System.out.println("moving player to row=" + row + " col=" + col);
+        }
     }
 }

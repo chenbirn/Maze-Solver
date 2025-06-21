@@ -27,7 +27,6 @@
     </top>
 
 
-
     <center>
         <StackPane fx:id="displayerPane" alignment="CENTER" onKeyPressed="#handleKeyPressed">
             <MazeDisplayer fx:id="mazeDisplayer" width="600" height="600"

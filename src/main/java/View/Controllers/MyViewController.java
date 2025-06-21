@@ -4,6 +4,7 @@ import Model.IModel;
 import Model.MyModel;
 import View.IView;
 import View.MazeDisplayer;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
@@ -88,7 +89,7 @@ public class MyViewController implements IView, Initializable, Observer {
 
     @Override
     public void onExitClicked(ActionEvent actionEvent) {
-        Stage stage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         stage.close();
     }
 
@@ -119,8 +120,8 @@ public class MyViewController implements IView, Initializable, Observer {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-//        playerRow.textProperty().bind(updatePlayerRow);
-//        playerCol.textProperty().bind(updatePlayerCol);
+//        displayerPane.requestFocus();
+        Platform.runLater(() -> displayerPane.requestFocus());
     }
 
     public void generateMaze(int rows, int cols) {
@@ -135,6 +136,7 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     public void setPlayerPosition(int row, int col) {
+        System.out.println("MazeDisplayer: setting player to " + row + "," + col);//erase
         mazeDisplayer.setPlayerPosition(row, col);
         setUpdatePlayerRow(row);
         setUpdatePlayerCol(col);
@@ -146,6 +148,7 @@ public class MyViewController implements IView, Initializable, Observer {
 
     @Override
     public void update(Observable o, Object arg) {
+        System.out.println("Observer update called with: " + arg);
         String change = (String) arg;
         switch (change) {
             case "maze generated" -> mazeGenerated();
@@ -171,13 +174,14 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     private void playerMoved() {
+        System.out.println("Calling setPlayerPosition..."); //erase
         setPlayerPosition(viewModel.getPlayerPosition().getRowIndex(), viewModel.getPlayerPosition().getColumnIndex());
     }
 
     @FXML
     public void handleKeyPressed(KeyEvent event) {
         switch (event.getCode()) {
-            case NUMPAD8, NUMPAD2, NUMPAD4, NUMPAD6, NUMPAD7, NUMPAD9, NUMPAD1, NUMPAD3 -> viewModel.movePlayer(event);
+            case NUMPAD8, NUMPAD2, NUMPAD4, NUMPAD6, NUMPAD7, NUMPAD9, NUMPAD1, NUMPAD3, DIGIT2, DIGIT4, DIGIT6, DIGIT8, DIGIT1, DIGIT3, DIGIT7, DIGIT9 -> viewModel.movePlayer(event);
         }
     }
 

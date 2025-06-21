@@ -57,14 +57,14 @@ public class MyViewModel extends Observable implements Observer {
     public void movePlayer(KeyEvent keyEvent) {
         MovementDirection direction;
         switch (keyEvent.getCode()) {
-            case NUMPAD2 -> direction = MovementDirection.UP;
-            case NUMPAD8 -> direction = MovementDirection.DOWN;
-            case NUMPAD4 -> direction = MovementDirection.LEFT;
-            case NUMPAD6 -> direction = MovementDirection.RIGHT;
-            case NUMPAD1 -> direction = MovementDirection.UP_LEFT;
-            case NUMPAD3 -> direction = MovementDirection.UP_RIGHT;
-            case NUMPAD7 -> direction = MovementDirection.DOWN_LEFT;
-            case NUMPAD9 -> direction = MovementDirection.DOWN_RIGHT;
+            case NUMPAD2, DIGIT2 -> direction = MovementDirection.DOWN;
+            case NUMPAD8, DIGIT8 -> direction = MovementDirection.UP;
+            case NUMPAD4, DIGIT4 -> direction = MovementDirection.LEFT;
+            case NUMPAD6, DIGIT6 -> direction = MovementDirection.RIGHT;
+            case NUMPAD1, DIGIT1 -> direction = MovementDirection.DOWN_LEFT;
+            case NUMPAD3, DIGIT3 -> direction = MovementDirection.DOWN_RIGHT;
+            case NUMPAD7, DIGIT7 -> direction = MovementDirection.UP_LEFT;
+            case NUMPAD9, DIGIT9 -> direction = MovementDirection.UP_RIGHT;
             default -> {
                 return;
             }

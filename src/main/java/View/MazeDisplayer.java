@@ -42,8 +42,6 @@ public class MazeDisplayer extends Canvas {
         });
     }
 
-
-
     public int getPlayerRow() {
         return playerRow;
     }
