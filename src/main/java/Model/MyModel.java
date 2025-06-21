@@ -55,7 +55,6 @@ public class MyModel extends Observable implements IModel {
         setChanged();
         notifyObservers("maze generated");
         movePlayer(playerPosition.getRowIndex(), playerPosition.getColumnIndex());
-        setGoal(goalPosition.getRowIndex(), goalPosition.getColumnIndex());
     }
 
 
@@ -182,11 +181,5 @@ public class MyModel extends Observable implements IModel {
         this.playerPosition = new Position(row, col);
         setChanged();
         notifyObservers("player moved");
-    }
-
-    private void setGoal(int row, int col) {
-        this.goalPosition = new Position(row, col);
-        setChanged();
-        notifyObservers("goal position");
     }
 }

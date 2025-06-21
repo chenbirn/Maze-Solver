@@ -80,7 +80,7 @@ public class MyViewModel extends Observable implements Observer {
         model.loadMaze(mazeName);
     }
 
-    public void saveMaze(String name) {
-        model.saveMaze(name);
+    public void saveMaze(String path) {
+        model.saveMaze(path);
     }
 }

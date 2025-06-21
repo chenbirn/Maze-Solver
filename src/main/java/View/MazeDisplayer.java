@@ -29,6 +29,21 @@ public class MazeDisplayer extends Canvas {
     StringProperty imageFileNameBackground = new SimpleStringProperty();
     StringProperty imageFileNameGoal = new SimpleStringProperty();
 
+    public MazeDisplayer() {
+        // When the canvas is added to a scene, bind its size to the parent
+        sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                layoutBoundsProperty().addListener((o, ov, nv) -> {
+                    setWidth(nv.getWidth());
+                    setHeight(nv.getHeight());
+                    draw();
+                });
+            }
+        });
+    }
+
+
+
     public int getPlayerRow() {
         return playerRow;
     }
