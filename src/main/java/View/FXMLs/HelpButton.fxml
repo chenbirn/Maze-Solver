@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="410" prefHeight="500">
+
+    <VBox spacing="15" layoutX="20" layoutY="20">
+
+        <Label text="🎮 Game Instructions" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <Label text="Movement keys:" style="-fx-font-weight: bold;"/>
+        <Label text="8 - Move Up"/>
+        <Label text="2 - Move Down"/>
+        <Label text="4 - Move Left"/>
+        <Label text="6 - Move Right"/>
+        <Label text="7 - Move Up-Left"/>
+        <Label text="9 - Move Up-Right"/>
+        <Label text="1 - Move Down-Left"/>
+        <Label text="3 - Move Down-Right"/>
+
+        <Separator/>
+
+        <Label text="Goal: Reach the destination point."/>
+        <Label text="Cannot move through walls."/>
+        <Label text="You can choose different characters and solving algorithms in Options."/>
+        <Label text="You can press 'Solve' to auto-solve the maze."/>
+    </VBox>
+</AnchorPane>

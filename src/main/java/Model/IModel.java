@@ -20,7 +20,6 @@ public interface IModel {
 
     void assignObserver(Observer o);
 
-
     Position getGoalPosition();
 
     void saveMaze(String path);
@@ -28,4 +27,5 @@ public interface IModel {
     void loadMaze(String path);
 
     void setPlayerPosition(Position position);
+
 }

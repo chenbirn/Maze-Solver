@@ -107,8 +107,12 @@ public class MazeDisplayer extends Canvas {
         return imageFileNamePlayer.get();
     }
 
-    public String imageFileNamePlayerProperty() {
-        return imageFileNamePlayer.get();
+    public StringProperty getImageFileNamePlayerProperty() {
+        return imageFileNamePlayer;
+    }
+
+    public void setImageFileNamePlayerProperty(String imageFileNamePlayer) {
+        this.imageFileNamePlayer.set(imageFileNamePlayer);
     }
 
     public void setImageFileNamePlayer(String imageFileNamePlayer) {
@@ -230,7 +234,7 @@ public class MazeDisplayer extends Canvas {
         try {
             goalImage = new Image(new FileInputStream(getImageFileNameGoal()));
         } catch (FileNotFoundException e) {
-            System.out.println("There is no player image file");
+            System.out.println("There is no goal image file");
         }
         if (goalImage == null)
             graphicsContext.fillRect(x, y, cellWidth, cellHeight);

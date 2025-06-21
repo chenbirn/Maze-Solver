@@ -22,6 +22,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.File;
@@ -46,6 +47,7 @@ public class MyViewController implements IView, Initializable, Observer {
     public TextField textField_mazeRows;
     public TextField textField_mazeColumns;
     public MazeDisplayer mazeDisplayer;
+    public OptionsButtonController settings = new OptionsButtonController();
     public Label playerRow;
     public Label playerCol;
     @FXML
@@ -58,6 +60,8 @@ public class MyViewController implements IView, Initializable, Observer {
 
     StringProperty updatePlayerRow = new SimpleStringProperty();
     StringProperty updatePlayerCol = new SimpleStringProperty();
+    StringProperty updateGoalRow = new SimpleStringProperty();
+    StringProperty updateGoalCol = new SimpleStringProperty();
 
     public MyViewController() throws IOException {
         IModel model = new MyModel();
@@ -77,6 +81,14 @@ public class MyViewController implements IView, Initializable, Observer {
 
     public void setUpdatePlayerRow(int updatePlayerRow) {
         this.updatePlayerRow.set(updatePlayerRow + "");
+    }
+
+    public void setUpdateGoalRow(int updatePlayerRow) {
+        this.updateGoalRow.set(updateGoalRow + "");
+    }
+
+    public void setUpdateGoalCol(int updatePlayerCol) {
+        this.updateGoalRow.set(updateGoalCol + "");
     }
 
     public String getUpdatePlayerCol() {
@@ -120,7 +132,6 @@ public class MyViewController implements IView, Initializable, Observer {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-//        displayerPane.requestFocus();
         Platform.runLater(() -> displayerPane.requestFocus());
     }
 
@@ -136,7 +147,6 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     public void setPlayerPosition(int row, int col) {
-        System.out.println("MazeDisplayer: setting player to " + row + "," + col);//erase
         mazeDisplayer.setPlayerPosition(row, col);
         setUpdatePlayerRow(row);
         setUpdatePlayerCol(col);
@@ -144,6 +154,8 @@ public class MyViewController implements IView, Initializable, Observer {
 
     public void setGoalPosition(int row, int col) {
         mazeDisplayer.setGoalPosition(row, col);
+        setUpdateGoalRow(row);
+        setUpdateGoalCol(col);
     }
 
     @Override
@@ -166,22 +178,26 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     private void mazeGenerated() {
+        setGoalPosition(viewModel.getGoalPosition().getRowIndex(), viewModel.getGoalPosition().getColumnIndex());
+        mazeDisplayer.setImageFileNamePlayerProperty(settings.getCharacterPath());
+        mazeDisplayer.setImageFileNameGoal(settings.getGoalPath());
         mazeDisplayer.drawMaze(viewModel.getMaze().getGrid());
     }
 
     private void mazeSolved() {
         mazeDisplayer.setSolution(viewModel.getSolution());
+        mazeDisplayer.requestFocus();
     }
 
     private void playerMoved() {
-        System.out.println("Calling setPlayerPosition..."); //erase
         setPlayerPosition(viewModel.getPlayerPosition().getRowIndex(), viewModel.getPlayerPosition().getColumnIndex());
     }
 
     @FXML
     public void handleKeyPressed(KeyEvent event) {
         switch (event.getCode()) {
-            case NUMPAD8, NUMPAD2, NUMPAD4, NUMPAD6, NUMPAD7, NUMPAD9, NUMPAD1, NUMPAD3, DIGIT2, DIGIT4, DIGIT6, DIGIT8, DIGIT1, DIGIT3, DIGIT7, DIGIT9 -> viewModel.movePlayer(event);
+            case NUMPAD8, NUMPAD2, NUMPAD4, NUMPAD6, NUMPAD7, NUMPAD9, NUMPAD1, NUMPAD3, DIGIT2, DIGIT4, DIGIT6, DIGIT8,
+                 DIGIT1, DIGIT3, DIGIT7, DIGIT9 -> viewModel.movePlayer(event);
         }
     }
 
@@ -227,7 +243,18 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     public void onHelpClicked(ActionEvent actionEvent) {
-        //TODO
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/FXMLs//HelpButton.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Help");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void onBackClicked(ActionEvent actionEvent) {

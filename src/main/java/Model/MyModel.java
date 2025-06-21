@@ -71,11 +71,13 @@ public class MyModel extends Observable implements IModel {
              ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
              ObjectInputStream in = new ObjectInputStream(socket.getInputStream())) {
 
-            out.writeObject("solve maze");
             out.writeObject(maze);
             out.flush();
 
             solution = (Solution) in.readObject();
+
+            setChanged();
+            notifyObservers("maze solved");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -95,11 +97,9 @@ public class MyModel extends Observable implements IModel {
     public void updatePlayerLocation(MovementDirection direction) {
         int playerRow = playerPosition.getRowIndex();
         int playerCol = playerPosition.getColumnIndex();
-        System.out.println("updatePlayerLocation called with direction: " + direction);
         switch (direction) {
             case UP -> {
                 if (playerRow > 0) {
-                    System.out.println("Trying to move: " + direction + " -> new position: " + (playerRow - 1) + "," + playerCol);
                     movePlayer(playerRow - 1, playerCol);
                 }
             }
@@ -166,6 +166,7 @@ public class MyModel extends Observable implements IModel {
 
             maze = new Maze(decompressed);
             playerPosition = maze.getStartPosition();
+            goalPosition = maze.getGoalPosition();
 
             setChanged();
             notifyObservers("maze loaded"); // trigger ViewModel update
@@ -185,7 +186,6 @@ public class MyModel extends Observable implements IModel {
             this.playerPosition = new Position(row, col);
             setChanged();
             notifyObservers("player moved");
-            System.out.println("moving player to row=" + row + " col=" + col);
         }
     }
 }

@@ -1,14 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="View.Controllers.OptionsButtonController"
-            prefHeight="400.0" prefWidth="600.0">
+            prefHeight="300.0" prefWidth="400.0">
 
+    <children>
+        <VBox alignment="CENTER" spacing="20.0" layoutX="50.0" layoutY="30.0" prefWidth="300.0">
+            <!-- music -->
+            <CheckBox fx:id="musicCheckBox" text="Play Music" selected="true"/>
+
+            <!-- solving algorithm -->
+            <HBox spacing="10">
+                <Label text="Solving Algorithm:"/>
+                <ComboBox fx:id="algorithmComboBox" prefWidth="150.0"/>
+            </HBox>
+
+            <!-- player character -->
+            <HBox spacing="10">
+                <Label text="Player Character:"/>
+                <ComboBox fx:id="characterComboBox" prefWidth="150.0"/>
+            </HBox>
+
+            <!-- save button -->
+            <Button text="Save Settings" onAction="#handleSaveSettings"/>
+        </VBox>
+    </children>
 </AnchorPane>

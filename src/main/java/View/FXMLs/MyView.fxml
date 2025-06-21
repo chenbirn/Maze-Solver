@@ -13,7 +13,7 @@
     <top>
         <HBox spacing="10"
               alignment="CENTER"
-              prefHeight="70"
+              prefHeight="40"
               style="-fx-padding: 10;
                  -fx-background-image: url('../../../../../resources/KrustyKrab_floor.png');
                  -fx-background-size: cover;
@@ -30,10 +30,10 @@
     <center>
         <StackPane fx:id="displayerPane" alignment="CENTER" onKeyPressed="#handleKeyPressed">
             <MazeDisplayer fx:id="mazeDisplayer" width="600" height="600"
-                           imageFileNameBackground="./resources/KrustyKrab_floor.png"
+                           imageFileNameBackground="./resources/BikiniBottom.png"
                            imageFileNameGoal="./resources/krabbyPatty.png"
                            imageFileNamePlayer="./resources/spongebob.png"
-                           imageFileNameWall="./resources/bubble.png"/>
+                           imageFileNameWall="./resources/seaWeed.png"/>
         </StackPane>
     </center>
 </BorderPane>

@@ -80,7 +80,8 @@ public class MainMenuController {
     }
 
 
-    @FXML private void onAboutClicked(ActionEvent event) {
+    @FXML
+    private void onAboutClicked(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/FXMLs/AboutButton.fxml"));
             Parent root = loader.load();
@@ -92,12 +93,25 @@ public class MainMenuController {
         }
     }
 
-    @FXML private void onExitClicked(ActionEvent actionEvent) {
-        Stage stage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
+    @FXML
+    private void onExitClicked(ActionEvent actionEvent) {
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         stage.close();
     }
 
     public void onOptionsClicked(ActionEvent actionEvent) {
-        //TODO
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/View/FXMLs/OptionsButton.fxml"));
+            Parent root = fxmlLoader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Game Settings");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 }

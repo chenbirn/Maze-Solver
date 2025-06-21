@@ -6,12 +6,16 @@
   <component name="ChangeListManager">
     <list default="true" id="fffc6440-3fba-4cb1-8615-51e717bd1bd0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/spongebob.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/spongebob.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Model/IModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Model/IModel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/Model/MyModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Model/MyModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/View/Controllers/MainMenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/Controllers/MainMenuController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/View/Controllers/MyViewController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/Controllers/MyViewController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/View/Controllers/OptionsButtonController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/Controllers/OptionsButtonController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/View/FXMLs/MyView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/FXMLs/MyView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/View/FXMLs/OptionsButton.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/FXMLs/OptionsButton.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/View/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/View/MazeDisplayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/View/MazeDisplayer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ViewModel/MyViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ViewModel/MyViewModel.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,8 +25,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="FxmlFile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -89,6 +93,7 @@
       <recent name="C:\Users\lidor\Desktop\Degree\2nd year\Semester B\Analysis &amp; Design of Software Systems\Assignments\-ATP-Project-PartC\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\chen4\Desktop\עבודות הגשה\שנה ב\סמסטר ב\נושאים מתקדמים בתכנות\-ATP-Project-PartC\resources" />
       <recent name="C:\Users\lidor\Desktop\Degree\2nd year\Semester B\Analysis &amp; Design of Software Systems\Assignments\-ATP-Project-PartC\src\main\java\View\FXMLs" />
       <recent name="C:\Users\lidor\Desktop\Degree\2nd year\Semester B\Analysis &amp; Design of Software Systems\Assignments\-ATP-Project-PartC\src\main\resources" />
     </key>
@@ -99,7 +104,7 @@
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="MAIN_CLASS_NAME" value="View.Main" />
       <module name="partC" />
-      <option name="VM_PARAMETERS" value="--module-path C:\Users\chen4\javafx-sdk-24.0.1\lib --add-modules javafx.controls,javafx.fxml " />
+      <option name="VM_PARAMETERS" value="--module-path C:\Users\chen4\javafx-sdk-24.0.1\lib --add-modules javafx.controls,javafx.fxml --add-modules javafx.controls,javafx.fxml,javafx.media  " />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
