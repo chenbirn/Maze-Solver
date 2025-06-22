@@ -4,6 +4,7 @@ import Model.IModel;
 import Model.MyModel;
 import View.IView;
 import View.MazeDisplayer;
+import View.StageManager;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -203,15 +204,18 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     private void onMazeCompleted() {
-        // Display congrats popup
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Maze Completed!");
-        alert.setHeaderText(null);
-        alert.setContentText("Congratulations! You solved the maze!");
-        alert.show();
-
-        // Play celebration music
         MusicPlayer.playVictoryMusic(); // Will resume background music after
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/FXMLs/MazeCompletedPopup.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(StageManager.mainStage);
+            stage.showAndWait();
+        } catch (IOException e) {
+            System.out.println(e);
+        }
     }
 
 

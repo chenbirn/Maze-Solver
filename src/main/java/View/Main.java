@@ -16,6 +16,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
+        StageManager.mainStage = primaryStage;
 
         Server mazeGeneratingServer = new Server(5400, 1000, new ServerStrategyGenerateMaze());
         Server mazeSolvingServer = new Server(5401, 1000, new ServerStrategySolveSearchProblem());
