@@ -37,8 +37,8 @@ public class MyModel extends Observable implements IModel {
                         toServer.flush();
                         byte[] compressedMaze = (byte[]) fromServer.readObject(); //read generated maze (compressed with MyCompressor) from server
                         InputStream is = new MyDecompressorInputStream(new ByteArrayInputStream(compressedMaze));
-                        byte[] decompressedMaze = new byte[(rows * cols) + 100 /*CHANGE SIZE ACCORDING TO YOU MAZE SIZE*/]; //allocating byte[] for the decompressed maze -
-                        is.read(decompressedMaze); //Fill decompressedMaze with bytes
+                        byte[] decompressedMaze = new byte[(rows * cols) + 100 /*CHANGE SIZE ACCORDING TO YOU MAZE SIZE*/];
+                        is.read(decompressedMaze);
                         maze = new Maze(decompressedMaze);
                         playerPosition = new Position(maze.getStartPosition().getRowIndex(), maze.getStartPosition().getColumnIndex());
                         goalPosition = new Position(maze.getGoalPosition().getRowIndex(), maze.getGoalPosition().getColumnIndex());

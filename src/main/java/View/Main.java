@@ -10,6 +10,8 @@ import Model.*;
 import ViewModel.*;
 import View.Controllers.*;
 
+import java.io.File;
+
 public class Main extends Application {
 
     @Override
@@ -26,10 +28,18 @@ public class Main extends Application {
         primaryStage.setTitle("Maze Game");
         primaryStage.setScene(new Scene(root, 800, 800));
         primaryStage.show();
-        View.MusicPlayer.startMusic();
+        View.Controllers.MusicPlayer.startMusic();
     }
 
     public static void main(String[] args) {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            File userConfig = new File("userConfig.properties");
+            if (userConfig.exists()) {
+                boolean deleted = userConfig.delete();
+                System.out.println("Deleted userConfig.properties: " + deleted);
+            }
+        }));
+
         launch();
     }
 }

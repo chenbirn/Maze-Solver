@@ -9,6 +9,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -17,6 +19,12 @@ import java.io.File;
 import java.io.IOException;
 
 public class MainMenuController {
+    @FXML
+    private StackPane rootPane;
+
+    @FXML
+    private ImageView mainImageView;
+
     @FXML
     public void onNewClicked(ActionEvent actionEvent) {
         try {
@@ -114,4 +122,9 @@ public class MainMenuController {
         }
     }
 
+    @FXML
+    public void initialize() {
+        mainImageView.fitWidthProperty().bind(rootPane.widthProperty());
+        mainImageView.fitHeightProperty().bind(rootPane.heightProperty());
+    }
 }

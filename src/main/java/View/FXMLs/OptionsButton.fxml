@@ -6,10 +6,17 @@
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="View.Controllers.OptionsButtonController"
-            prefHeight="300.0" prefWidth="400.0">
+            prefHeight="380.0" prefWidth="450.0">
 
     <children>
-        <VBox alignment="CENTER" spacing="20.0" layoutX="50.0" layoutY="30.0" prefWidth="300.0">
+        <VBox alignment="CENTER" spacing="20.0" layoutX="50.0" layoutY="20.0" prefWidth="350.0">
+
+            <!-- maze generating algorithm -->
+            <HBox spacing="10">
+                <Label text="Maze Generating Algorithm:"/>
+                <ComboBox fx:id="mazeGenComboBox" prefWidth="150.0"/>
+            </HBox>
+
             <!-- music -->
             <CheckBox fx:id="musicCheckBox" text="Play Music" selected="true"/>
 
@@ -23,6 +30,12 @@
             <HBox spacing="10">
                 <Label text="Player Character:"/>
                 <ComboBox fx:id="characterComboBox" prefWidth="150.0"/>
+            </HBox>
+
+            <!-- thread pool size -->
+            <HBox spacing="10">
+                <Label text="Thread Pool Size:"/>
+                <TextField fx:id="poolSizeTextField" prefWidth="80.0"/>
             </HBox>
 
             <!-- save button -->

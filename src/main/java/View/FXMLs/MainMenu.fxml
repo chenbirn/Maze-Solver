@@ -6,14 +6,18 @@
 
 <StackPane xmlns="http://javafx.com/javafx/18"
            xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="View.Controllers.MainMenuController">
+           fx:controller="View.Controllers.MainMenuController"
+           fx:id="rootPane">
 
-    <ImageView fx:id="mainImageView" pickOnBounds="true" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+    <!-- Background Image that scales with window -->
+    <ImageView fx:id="mainImageView" pickOnBounds="true" preserveRatio="false"
+               fitWidth="${rootPane.width}" fitHeight="${rootPane.height}">
         <image>
             <Image url="@/mainScreen.jpg"/>
         </image>
     </ImageView>
 
+    <!-- Buttons centered in VBox -->
     <VBox spacing="15" alignment="CENTER" style="-fx-padding: 40;">
         <Button text="New Game" onAction="#onNewClicked" prefWidth="200"/>
         <Button text="Load" onAction="#onLoadClicked" prefWidth="200"/>

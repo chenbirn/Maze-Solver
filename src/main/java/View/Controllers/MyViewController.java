@@ -190,8 +190,30 @@ public class MyViewController implements IView, Initializable, Observer {
     }
 
     private void playerMoved() {
+        int playerRow = viewModel.getPlayerPosition().getRowIndex();
+        int playerCol = viewModel.getPlayerPosition().getColumnIndex();
+        int goalRow = viewModel.getGoalPosition().getRowIndex();
+        int goalCol = viewModel.getGoalPosition().getColumnIndex();
+
         setPlayerPosition(viewModel.getPlayerPosition().getRowIndex(), viewModel.getPlayerPosition().getColumnIndex());
+
+        if (playerRow == goalRow && playerCol == goalCol) {
+            onMazeCompleted();
+        }
     }
+
+    private void onMazeCompleted() {
+        // Display congrats popup
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Maze Completed!");
+        alert.setHeaderText(null);
+        alert.setContentText("Congratulations! You solved the maze!");
+        alert.show();
+
+        // Play celebration music
+        MusicPlayer.playVictoryMusic(); // Will resume background music after
+    }
+
 
     @FXML
     public void handleKeyPressed(KeyEvent event) {
@@ -252,6 +274,10 @@ public class MyViewController implements IView, Initializable, Observer {
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
+
+            Platform.runLater(() -> {
+                mazeDisplayer.requestFocus();
+            });
         } catch (IOException e) {
             e.printStackTrace();
         }
