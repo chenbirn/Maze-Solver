@@ -152,7 +152,7 @@ public class OptionsButtonController {
     private String getImageForGoal(String characterName) {
         return switch (characterName) {
             case "Patrick" -> "./resources/PatricksHouse.png";
-            case "Squidward" -> "./resources/Klarinet.png";
+            case "Squidward" -> "./resources/Clarinet.png";
             case "Mr. Krabs" -> "./resources/Dollar.png";
             default -> "./resources/KrabbyPatty.png";
         };
