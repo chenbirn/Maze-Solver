@@ -36,3 +36,15 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# IntelliJ project folder
+.idea/
+
+# Build output
+out/
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
